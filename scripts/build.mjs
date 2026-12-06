@@ -26,4 +26,17 @@ for (const entry of await readdir('.', { withFileTypes: true })) {
     await cp(entry.name, `dist/${entry.name}`, { recursive: true });
   }
 }
+// As páginas atuais compartilham marca e cache. O arquivo /lp-v1 mantém seus próprios ativos.
+const editorialPages = (await readdir('dist/blog')).filter(file => file.endsWith('.html'));
+const rootPages = (await readdir('dist')).filter(file => file.endsWith('.html') && file !== 'index.html');
+for (const page of [...rootPages, ...editorialPages.map(file => `blog/${file}`)]) {
+  const file = `dist/${page}`;
+  const source = await readFile(file, 'utf8');
+  if (!source.includes('/favicon.png') || !source.includes('</head>')) continue;
+  const branded = source.replaceAll('/favicon.png', '/favicon.png?v=obsidian')
+    .replaceAll('/logo.webp', '/logo.webp?v=obsidian')
+    .replace('</head>', '  <link rel="stylesheet" href="/assets/brand/paleta-publica.css?v=obsidian">\n</head>');
+  await writeFile(file, page === 'price.html' ? branded.replace('<body>', '<body class="site-price">') : branded);
+}
+
 console.log(`Configuração pública gerada. Clarity ${clarityId ? 'configurado' : 'não configurado'}.`);

@@ -21,9 +21,9 @@ const view = new URLSearchParams(location.search).get('view') || 'dashboard';
 const activeView = ['dashboard', 'conversas', 'kanban'].includes(view) ? view : 'dashboard';
 const nav = [['grid','Visão Geral','dashboard'],['chat','Conversas Ativas','conversas'],['kanban','Kanban','kanban'],['people','Contatos',''],['calendar','Agenda',''],['check','Atividades',''],['flow','Fluxos',''],['speaker','Disparos',''],['target','Rastreio','']];
 document.getElementById('sidebar').innerHTML = `
-  <div class="brand"><span class="brand-mark">${icon('heart')}</span><span>SaúdeCRM</span><span class="collapse">◧</span></div>
+  <div class="brand"><img class="brand-mark" src="/favicon.png" alt="" width="35" height="35"><span>Saúde CRM</span><span class="collapse">◧</span></div>
   <nav class="nav" aria-label="Navegação ilustrativa">${nav.map(([symbol,label,key]) => `<div class="nav-item ${activeView === key ? 'active' : ''}"><span class="icon">${icon(symbol)}</span>${label}${key === '' && label === 'Atividades' ? '<span class="notification">3</span>' : ''}</div>`).join('')}</nav>
-  <div class="side-bottom"><div class="profile"><span class="avatar">M</span><div><strong>Marina</strong><small>Clínica Demonstração</small></div><span class="collapse">⌃</span></div><div class="version">☾ <span>SAÚDE IA · VISÃO DO PRODUTO</span></div><div class="demo-label"><strong>Interface demonstrativa do SaúdeCRM</strong>Dados fictícios</div></div>`;
+  <div class="side-bottom"><div class="profile"><span class="avatar">M</span><div><strong>Marina</strong><small>Clínica Demonstração</small></div><span class="collapse">⌃</span></div><div class="version">☾ <span>SAÚDE CRM · VISÃO DO PRODUTO</span></div><div class="demo-label"><strong>Interface demonstrativa do SaúdeCRM</strong>Dados fictícios</div></div>`;
 
 function dashboard() {
   const metrics = [['money','Faturamento fechado','R$ 42.600,00'],['money','Oportunidades em aberto','R$ 78.400,00'],['money','Ticket médio','R$ 5.325,00'],['check','Vendas fechadas','8']];
@@ -34,10 +34,10 @@ function dashboard() {
     <section class="hero-panel"><div class="eyebrow"><i></i> Panorama do período</div><h1>Mais clareza para<br><em>cada decisão.</em></h1><p>Acompanhe o que está em movimento e encontre as<br>próximas oportunidades da clínica.</p><div class="hero-mini"><span>Oportunidades em aberto</span><strong>24</strong></div></section>
     <div class="metrics">${metrics.map(([symbol,label,value]) => `<div class="metric"><div class="metric-icon">${icon(symbol)}</div><div class="metric-label">${label}</div><strong>${value}</strong></div>`).join('')}</div>
     <section class="chart-panel"><div class="panel-head"><div><span class="overline">RESULTADO</span><h2>Evolução do faturamento</h2><p>Vendas fechadas pela data de fechamento, no período demonstrativo.</p></div><div class="panel-total">R$ 42.600,00<small>valores inteiramente fictícios</small></div></div><div class="chart-content"><div class="graph">
-      <svg viewBox="0 0 680 255" role="img" aria-label="Gráfico ilustrativo com valores financeiros fictícios"><defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7286ef" stop-opacity=".15"/><stop offset="1" stop-color="#7286ef" stop-opacity="0"/></linearGradient></defs>
+      <svg viewBox="0 0 680 255" role="img" aria-label="Gráfico ilustrativo com valores financeiros fictícios"><defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#536878" stop-opacity=".15"/><stop offset="1" stop-color="#536878" stop-opacity="0"/></linearGradient></defs>
       ${[25,70,115,160,205].map((y,i) => `<line x1="56" y1="${y}" x2="674" y2="${y}" stroke="#e6ecf7"/><text x="45" y="${y+4}" fill="#a5afc2" font-family="Jakarta" font-size="10" text-anchor="end">${i===4?'R$ 0':'R$ '+(12-i*3)+' mil'}</text>`).join('')}
       <path d="${chartPath} L659 205 L47 205 Z" fill="url(#fill)"/>
-      <path d="${chartPath}" fill="none" stroke="#6274e9" stroke-width="3"/>
+      <path d="${chartPath}" fill="none" stroke="#536878" stroke-width="3"/>
       ${['02/09','05/09','08/09','11/09','14/09','17/09','20/09','23/09','26/09','29/09'].map((d,i) => `<text x="${47+i*68}" y="230" fill="#a5afc2" font-family="Jakarta" font-size="10" text-anchor="middle">${d}</text>`).join('')}</svg>
     </div><div class="summary"><h3>RESUMO DO PERÍODO</h3><div class="summary-row">Vendas fechadas<strong>8</strong></div><div class="summary-row">Ticket médio<strong>R$ 5.325,00</strong></div><p>Valores fictícios de demonstração. O ticket considera vendas com valor preenchido.</p></div></div></section>
     <div class="dashboard-footer"><div class="mini-card">PRÓXIMA AÇÃO<strong>6 conversas aguardam a equipe</strong></div><div class="mini-card">AGENDA DE EXEMPLO<strong>Próximos horários organizados por profissional</strong></div></div>
