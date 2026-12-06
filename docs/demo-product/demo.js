@@ -62,7 +62,7 @@ const screen = document.getElementById('screen');
 screen.className = activeView === 'conversas' ? 'conversation-screen' : activeView === 'kanban' ? 'kanban-screen' : '';
 if (activeView === 'dashboard') {
   const preview = document.createElement('img');
-  preview.src = '/assets/product/dashboard.jpg?v=visao-geral-2';
+  preview.src = '/assets/product/dashboard.jpg?v=visao-geral-3';
   preview.alt = 'Visão Geral do Saúde CRM com dados fictícios';
   preview.style.cssText = 'display:block;width:100%;height:auto';
   document.body.replaceChildren(preview);
