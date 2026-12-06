@@ -1,0 +1,31 @@
+/* Paleta das páginas editoriais, comerciais e institucionais do site. */
+:root {
+  --blue: #536878;
+  --blue-l: #485d6d;
+  --blue-xl: #617787;
+  --blue-bg: #e7ecef;
+  --bg: #f6f5f4;
+  --bg2: #e5e4e2;
+  --text: #0a0a0a;
+  --text2: #252c32;
+  --ink: #0a0a0a;
+  --muted: #4c5b66;
+  --line: #dadddf;
+  --green: #536878;
+  --brand-gradient: linear-gradient(118deg, #0a0a0a 2%, #24333e 52%, #536878);
+}
+.article-hero-visual, .featured-visual, .article-visual-1, .article-visual-2,
+.article-visual-3, .cta-banner, .cta-inline, .sidebar-cta {
+  background: var(--brand-gradient);
+}
+.blog-hero { background-color: #e5e4e2; }
+body.site-price { background: #0a0a0a; color: #e5e4e2; }
+.site-price .hero { background: radial-gradient(ellipse at 84% 0%, #536878 0%, #0a0a0a 74%); }
+.site-price .featured { background: var(--brand-gradient); border-color: #536878; box-shadow: 0 24px 60px rgba(10,10,10,.28); }
+.site-price .eyebrow, .site-price .hero h1 em, .site-price .hero p { color: #e5e4e2; }
+.site-price header { border-color: rgba(229,228,226,.18); }
+.site-price .logo .wordmark, .site-price .logo .crm { color: #e5e4e2; }
+.site-price .logo .dot { color: #a3b4c0; }
+.site-price .card { background: #171d22; border-color: #394a56; }
+.site-price .card.featured { background: var(--brand-gradient); border-color: #536878; }
+.site-price .button.primary { background: #536878; border-color: #8598a6; color: #fff; }

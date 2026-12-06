@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="96" fill="#2563EB"/>
-  <path d="M256 80L120 360h80l56-112 56 112h80L256 80z" fill="none" stroke="white" stroke-width="36" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M200 300l56 112 56-112" fill="none" stroke="white" stroke-width="36" stroke-linejoin="round" stroke-linecap="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><title>Saúde CRM</title><rect width="256" height="256" rx="48" fill="#0A0A0A"/><g fill="#E5E4E2" transform="translate(63 61) scale(.615)"><path d="M76 0H212V32L46 102L79 120V133L70 136L9 102V57Z"/><path d="M76 0H212V32L46 102L79 120V133L70 136L9 102V57Z" transform="rotate(180 106 109)"/></g></svg>

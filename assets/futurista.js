@@ -111,9 +111,9 @@
 
 
   const productScreens = [
-    { name: 'Dashboard', src: '/assets/product/dashboard.jpg', alt: 'Dashboard demonstrativo do SaúdeCRM com visão geral da operação', caption: 'Sua operação organizada para acompanhar o próximo passo.' },
-    { name: 'Conversas', src: '/assets/product/conversas.jpg', alt: 'Interface demonstrativa de conversas do SaúdeCRM, com histórico e atendimento da IA', caption: 'O histórico acompanha o atendimento da IA e da sua equipe.' },
-    { name: 'Kanban', src: '/assets/product/kanban.jpg', alt: 'Funil demonstrativo do SaúdeCRM organizado em colunas por etapa do atendimento', caption: 'Cada contato tem uma etapa para acompanhar.' }
+    { name: 'Dashboard', src: '/assets/product/dashboard.jpg?v=obsidian', alt: 'Dashboard demonstrativo do SaúdeCRM com visão geral da operação', caption: 'Sua operação organizada para acompanhar o próximo passo.' },
+    { name: 'Conversas', src: '/assets/product/conversas.jpg?v=obsidian', alt: 'Interface demonstrativa de conversas do SaúdeCRM, com histórico e atendimento da IA', caption: 'O histórico acompanha o atendimento da IA e da sua equipe.' },
+    { name: 'Kanban', src: '/assets/product/kanban.jpg?v=obsidian', alt: 'Funil demonstrativo do SaúdeCRM organizado em colunas por etapa do atendimento', caption: 'Cada contato tem uma etapa para acompanhar.' }
   ];
   const productTabs = Array.from(document.querySelectorAll('[data-product]'));
   const productImage = document.getElementById('product-image');
@@ -203,8 +203,8 @@
     if (!context || !width || !height) return;
     context.clearRect(0, 0, width, height);
     const glow = context.createRadialGradient(width * 0.72, height * 0.53, 0, width * 0.72, height * 0.53, width * 0.5);
-    glow.addColorStop(0, 'rgba(25,90,197,0.24)');
-    glow.addColorStop(1, 'rgba(5,8,14,0)');
+    glow.addColorStop(0, 'rgba(78,98,113,0.24)');
+    glow.addColorStop(1, 'rgba(13,15,16,0)');
     context.fillStyle = glow;
     context.fillRect(0, 0, width, height);
     for (let ribbon = 0; ribbon < 5; ribbon++) {
@@ -214,9 +214,9 @@
         if (step === 0) context.moveTo(point.x, point.y);
         else context.lineTo(point.x, point.y);
       }
-      context.strokeStyle = ribbon === 2 ? 'rgba(147,214,255,.6)' : 'rgba(70,133,255,.23)';
+      context.strokeStyle = ribbon === 2 ? 'rgba(189,199,206,.6)' : 'rgba(140,155,167,.23)';
       context.lineWidth = ribbon === 2 ? 1.5 : 0.8;
-      context.shadowColor = '#348dff';
+      context.shadowColor = '#81919d';
       context.shadowBlur = ribbon === 2 ? 19 : 9;
       context.stroke();
       context.shadowBlur = 0;
@@ -224,8 +224,8 @@
       const point = pathPoint(position, ribbon * 0.13);
       context.beginPath();
       context.arc(point.x, point.y, ribbon === 2 ? 2 : 1.2, 0, Math.PI * 2);
-      context.fillStyle = '#9ed4ff';
-      context.shadowColor = '#448bff';
+      context.fillStyle = '#c4cdd4';
+      context.shadowColor = '#8b9aa6';
       context.shadowBlur = 18;
       context.fill();
       context.shadowBlur = 0;
@@ -235,7 +235,7 @@
       const y = ((particle.y + time * particle.speed * 0.00001) % 1) * height;
       context.beginPath();
       context.arc(x, y, particle.size, 0, Math.PI * 2);
-      context.fillStyle = 'rgba(130,181,248,.34)';
+      context.fillStyle = 'rgba(174,185,194,.34)';
       context.fill();
     });
   }
