@@ -12,9 +12,15 @@ const profile = { id: demoUser.id, nome: 'Marina', role: 'user', company_id: 'de
   sp3_companies: { name: 'Clínica Demonstração' } };
 const date = day => '2026-09-' + String(day).padStart(2, '0') + 'T15:00:00.000Z';
 const amounts = [4500, 6000, 4000, 7500, 5500, 8500, 3500, 3100];
+const saleEntryDays = [1, 4, 5, 9, 12, 14, 18, 20];
+const proposalEntryDays = [1,1,2,3,3,3,5,6,6,8,9,11,12,13,13,15,17,18,18,19,20,22,23,24];
+function entryDay(index) {
+  if (index < saleEntryDays.length) return saleEntryDays[index];
+  return proposalEntryDays[(index - saleEntryDays.length) % proposalEntryDays.length];
+}
 const leads = Array.from({ length: 56 }, (_, index) => ({
   id: index + 1, nome: 'Contato demonstrativo ' + (index + 1), telefone: 'demo-' + (index + 1),
-  company_id: profile.company_id, contact_type: 'paciente', created_at: date(1 + index % 24),
+  company_id: profile.company_id, contact_type: 'paciente', created_at: date(entryDay(index)),
   stage: index < 8 ? 'Fechado' : 'Em atendimento', stage_id: index < 8 ? 'won' : 'active',
   pipeline_id: 'demo-pipeline', ia_active: true, custom_fields: {},
 }));
@@ -24,7 +30,7 @@ const sales = amounts.map((amount, index) => ({
 }));
 const opportunities = Array.from({ length: 24 }, (_, index) => ({
   id: 'opportunity-' + index, lead_id: index + 9, status: 'open', amount: index === 23 ? 4800 : 3200,
-  opened_at: date(Math.floor(index / 2) + 1),
+  opened_at: date(proposalEntryDays[index] + 1), opened_at_source: 'recorded',
 }));
 const tables = {
   sp3chat: leads,
@@ -42,6 +48,43 @@ const tables = {
   sp3_dashboard_attendance: [{ user_id: demoUser.id, conversations: 38, messages: 92 }],
   check_subscription_status: { allowed: true, status: 'active' },
 };
+
+function luminance(cssColor) {
+  const channels = cssColor.match(/[\d.]+/g).slice(0,3).map(channel => {
+    const value = Number(channel) / 255;
+    return value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4;
+  });
+  return .2126 * channels[0] + .7152 * channels[1] + .0722 * channels[2];
+}
+
+async function validateSparklines(page) {
+  const cards = page.locator('.crm-report-kpi');
+  const expectedSales = new Intl.NumberFormat('pt-BR', {style:'currency',currency:'BRL'}).format(amounts[0]);
+  for (const card of await cards.all()) {
+    const label = await card.locator('.crm-report-kpi-label').innerText();
+    const chart = card.locator('.report-spark');
+    assert(await chart.isVisible(), label);
+    const colors = await card.evaluate(element => ({
+      surface: getComputedStyle(element).backgroundColor,
+      texts: ['.crm-report-kpi-label','.report-spark-caption'].map(selector =>
+        getComputedStyle(element.querySelector(selector)).color),
+    }));
+    for (const text of colors.texts) {
+      const light = luminance(colors.surface);
+      const dark = luminance(text);
+      const contrast = (Math.max(light, dark) + .05) / (Math.min(light, dark) + .05);
+      assert(contrast >= 4.5, label + ': contraste insuficiente para o texto');
+    }
+    assert.match(await chart.locator('.report-spark-caption').innerText(), /^Por dia de (entrada|abertura|fechamento)$/);
+    const tooltips = await chart.locator('svg rect title').allTextContents();
+    const values = tooltips.map(text => text.split(' · ').pop()).filter(text => text !== 'Sem base');
+    assert(new Set(values).size > 1, label + ': curva sem variação no cenário de demonstração');
+    if (label === 'Faturamento fechado') assert(values.includes(expectedSales));
+    const box = await chart.boundingBox();
+    const parent = await card.boundingBox();
+    assert(box && parent && box.width > 0 && box.x >= parent.x && box.x + box.width <= parent.x + parent.width + 1, label);
+  }
+}
 
 async function capture() {
   const mode = process.argv[2] || 'light';
@@ -102,6 +145,7 @@ async function capture() {
     assert.equal(await page.locator('.crm-report-kpi').count(),8);
     await page.getByRole('heading', {name:'Visão geral',exact:true}).waitFor();
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth > innerWidth),false);
+    await validateSparklines(page);
     await page.screenshot({path:output,...(output.endsWith('.jpg') ? {quality:94} : {})});
     await card.focus();
     await page.keyboard.press('Enter');

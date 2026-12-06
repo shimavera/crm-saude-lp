@@ -111,7 +111,7 @@
 
 
   const productScreens = [
-    { name: 'Dashboard', src: '/assets/product/dashboard.jpg?v=visao-geral-3', alt: 'Dashboard demonstrativo do SaúdeCRM com visão geral da operação', caption: 'Sua operação organizada para acompanhar o próximo passo.' },
+    { name: 'Dashboard', src: '/assets/product/dashboard.jpg?v=visao-geral-4', alt: 'Dashboard demonstrativo do SaúdeCRM com visão geral da operação', caption: 'Sua operação organizada para acompanhar o próximo passo.' },
     { name: 'Conversas', src: '/assets/product/conversas.jpg?v=obsidian', alt: 'Interface demonstrativa de conversas do SaúdeCRM, com histórico e atendimento da IA', caption: 'O histórico acompanha o atendimento da IA e da sua equipe.' },
     { name: 'Kanban', src: '/assets/product/kanban.jpg?v=obsidian', alt: 'Funil demonstrativo do SaúdeCRM organizado em colunas por etapa do atendimento', caption: 'Cada contato tem uma etapa para acompanhar.' }
   ];
