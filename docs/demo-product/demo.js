@@ -25,25 +25,6 @@ document.getElementById('sidebar').innerHTML = `
   <nav class="nav" aria-label="Navegação ilustrativa">${nav.map(([symbol,label,key]) => `<div class="nav-item ${activeView === key ? 'active' : ''}"><span class="icon">${icon(symbol)}</span>${label}${key === '' && label === 'Atividades' ? '<span class="notification">3</span>' : ''}</div>`).join('')}</nav>
   <div class="side-bottom"><div class="profile"><span class="avatar">M</span><div><strong>Marina</strong><small>Clínica Demonstração</small></div><span class="collapse">⌃</span></div><div class="version">☾ <span>SAÚDE CRM · VISÃO DO PRODUTO</span></div><div class="demo-label"><strong>Interface demonstrativa do SaúdeCRM</strong>Dados fictícios</div></div>`;
 
-function dashboard() {
-  const metrics = [['money','Faturamento fechado','R$ 42.600,00'],['money','Oportunidades em aberto','R$ 78.400,00'],['money','Ticket médio','R$ 5.325,00'],['check','Vendas fechadas','8']];
-  const chartValues = [4500, 0, 6000, 0, 4000, 7500, 0, 5500, 12000, 3100];
-  const points = chartValues.map((value,i) => [47+i*68,205-value/12000*180]);
-  const chartPath = points.reduce((path,[x,y],i) => i ? path + ` C${x-34} ${points[i-1][1]} ${x-34} ${y} ${x} ${y}` : `M${x} ${y}`, '');
-  return `<div class="dashboard">
-    <section class="hero-panel"><div class="eyebrow"><i></i> Panorama do período</div><h1>Mais clareza para<br><em>cada decisão.</em></h1><p>Acompanhe o que está em movimento e encontre as<br>próximas oportunidades da clínica.</p><div class="hero-mini"><span>Oportunidades em aberto</span><strong>24</strong></div></section>
-    <div class="metrics">${metrics.map(([symbol,label,value]) => `<div class="metric"><div class="metric-icon">${icon(symbol)}</div><div class="metric-label">${label}</div><strong>${value}</strong></div>`).join('')}</div>
-    <section class="chart-panel"><div class="panel-head"><div><span class="overline">RESULTADO</span><h2>Evolução do faturamento</h2><p>Vendas fechadas pela data de fechamento, no período demonstrativo.</p></div><div class="panel-total">R$ 42.600,00<small>valores inteiramente fictícios</small></div></div><div class="chart-content"><div class="graph">
-      <svg viewBox="0 0 680 255" role="img" aria-label="Gráfico ilustrativo com valores financeiros fictícios"><defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#536878" stop-opacity=".15"/><stop offset="1" stop-color="#536878" stop-opacity="0"/></linearGradient></defs>
-      ${[25,70,115,160,205].map((y,i) => `<line x1="56" y1="${y}" x2="674" y2="${y}" stroke="#e6ecf7"/><text x="45" y="${y+4}" fill="#a5afc2" font-family="Jakarta" font-size="10" text-anchor="end">${i===4?'R$ 0':'R$ '+(12-i*3)+' mil'}</text>`).join('')}
-      <path d="${chartPath} L659 205 L47 205 Z" fill="url(#fill)"/>
-      <path d="${chartPath}" fill="none" stroke="#536878" stroke-width="3"/>
-      ${['02/09','05/09','08/09','11/09','14/09','17/09','20/09','23/09','26/09','29/09'].map((d,i) => `<text x="${47+i*68}" y="230" fill="#a5afc2" font-family="Jakarta" font-size="10" text-anchor="middle">${d}</text>`).join('')}</svg>
-    </div><div class="summary"><h3>RESUMO DO PERÍODO</h3><div class="summary-row">Vendas fechadas<strong>8</strong></div><div class="summary-row">Ticket médio<strong>R$ 5.325,00</strong></div><p>Valores fictícios de demonstração. O ticket considera vendas com valor preenchido.</p></div></div></section>
-    <div class="dashboard-footer"><div class="mini-card">PRÓXIMA AÇÃO<strong>6 conversas aguardam a equipe</strong></div><div class="mini-card">AGENDA DE EXEMPLO<strong>Próximos horários organizados por profissional</strong></div></div>
-  </div>`;
-}
-
 function conversations() {
   const people = [['Helena R.','Posso no período da tarde.','Agendando','#f5d5e7'],['Felipe C.','Áudio recebido','Novo contato','#d3f2e9'],['Clara M.','Perfeito, obrigada!','Agendado','#d4dffc'],['Bianca L.','Quero saber os horários.','Em conversa','#efdcfb'],['André T.','Pode me mandar o endereço?','Agendado','#d6e6fa'],['Laura P.','Retorno combinado','Follow-up','#fff0c8'],['Otávio S.','Imagem recebida','Em conversa','#d8edf0'],['Nina F.','Obrigada pela atenção.','Concluído','#e6dfff']];
   const wave = [7,12,20,14,9,23,15,10,18,27,17,13,22,29,19,12,25,18,10,16,24,14,21,27,18,12,22,16,24,11,20,28,16,10];
@@ -79,5 +60,13 @@ function kanban() {
 
 const screen = document.getElementById('screen');
 screen.className = activeView === 'conversas' ? 'conversation-screen' : activeView === 'kanban' ? 'kanban-screen' : '';
-screen.innerHTML = activeView === 'conversas' ? conversations() : activeView === 'kanban' ? kanban() : dashboard();
+if (activeView === 'dashboard') {
+  const preview = document.createElement('img');
+  preview.src = '/assets/product/dashboard.jpg?v=visao-geral-2';
+  preview.alt = 'Visão Geral do Saúde CRM com dados fictícios';
+  preview.style.cssText = 'display:block;width:100%;height:auto';
+  document.body.replaceChildren(preview);
+} else {
+  screen.innerHTML = activeView === 'conversas' ? conversations() : kanban();
+}
 document.documentElement.dataset.view = activeView;
