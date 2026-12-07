@@ -112,8 +112,11 @@
 
   const productScreens = [
     { name: 'Dashboard', src: '/assets/product/dashboard.jpg?v=visao-geral-4', alt: 'Dashboard demonstrativo do SaúdeCRM com visão geral da operação', caption: 'Sua operação organizada para acompanhar o próximo passo.' },
-    { name: 'Conversas', src: '/assets/product/conversas.jpg?v=obsidian', alt: 'Interface demonstrativa de conversas do SaúdeCRM, com histórico e atendimento da IA', caption: 'O histórico acompanha o atendimento da IA e da sua equipe.' },
-    { name: 'Kanban', src: '/assets/product/kanban.jpg?v=obsidian', alt: 'Funil demonstrativo do SaúdeCRM organizado em colunas por etapa do atendimento', caption: 'Cada contato tem uma etapa para acompanhar.' }
+    { name: 'Conversas Ativas', src: '/assets/product/conversas.jpg?v=telas-obsidian', alt: 'Conversas Ativas do SaúdeCRM com lista de contatos e histórico de mensagens', caption: 'Acompanhe as conversas e consulte o histórico de cada atendimento.' },
+    { name: 'Kanban', src: '/assets/product/kanban.jpg?v=telas-obsidian', alt: 'Kanban do SaúdeCRM com colunas por etapa do atendimento', caption: 'Acompanhe os contatos conforme avançam no funil.' },
+    { name: 'Pacientes', src: '/assets/product/pacientes.jpg?v=telas-obsidian', alt: 'Lista de pacientes do SaúdeCRM com busca, filtros e indicadores', caption: 'Encontre pacientes e consulte em que etapa cada um está.' },
+    { name: 'Agenda', src: '/assets/product/agenda.jpg?v=telas-obsidian', alt: 'Agenda do SaúdeCRM com compromissos distribuídos por dia e horário', caption: 'Confira os horários e os compromissos da clínica.' },
+    { name: 'Atividades', src: '/assets/product/atividades.jpg?v=telas-obsidian', alt: 'Central de Atividades do SaúdeCRM com lista de retornos pendentes', caption: 'Veja os próximos retornos e o que a equipe precisa acompanhar.' }
   ];
   const productTabs = Array.from(document.querySelectorAll('[data-product]'));
   const productImage = document.getElementById('product-image');

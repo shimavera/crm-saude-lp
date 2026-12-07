@@ -66,3 +66,13 @@
       radial-gradient(ellipse at 95% 0%, #e5e4e2, #536878 38%, #0a0a0a 78%);
   }
 }
+
+/* Galeria de telas do produto */
+.gallery-toolbar { flex-wrap: wrap; }
+.product-tabs { flex-wrap: wrap; }
+.product-tabs button { justify-content: center; }
+@media (max-width: 650px) {
+  .product-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+  .product-tabs button { padding-inline: 6px; line-height: 1.2; }
+  .product-tabs button svg { flex-shrink: 0; }
+}
